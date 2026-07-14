@@ -1,0 +1,26 @@
+{
+  "name": "la-storia-di-the-legend-of-zelda",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "it.andrea.zeldastoria",
+    "productName": "La storia di The Legend of Zelda",
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

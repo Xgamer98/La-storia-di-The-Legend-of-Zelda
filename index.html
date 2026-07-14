@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="it"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Atlante narrativo interattivo della saga di The Legend of Zelda: cronologia ufficiale, storie gioco per gioco e continuità parallele.">
+  <meta name="author" content="Andrea Di Silvestro">
+  <meta name="theme-color" content="#10271f">
+  <title>Hyrule — Atlante narrativo di The Legend of Zelda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+  <div class="page-progress" id="pageProgress" aria-hidden="true" style="width: 0%;"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Hyrule, homepage">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>HYRULE</strong><small>ATLANTE NARRATIVO · ANDREA DI SILVESTRO</small></span>
+    </a>
+    <button class="menu-toggle icon-control" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav"><span class="sr-only">Apri il menu</span><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
+      <a href="#storia">Storia generale</a><a href="#cronologia">Cronologia</a><a href="#giochi">Giochi</a><a href="#fonti">Metodo e fonti</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-control" id="globalSearchButton" type="button" aria-label="Apri la ricerca" title="Cerca (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg></button>
+      <button class="icon-control" id="themeToggle" type="button" aria-label="Cambia tema" title="Cambia tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c-4.8 1.5-9.5-3.2-9-9Z"></path></svg></button>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="hero" aria-labelledby="heroTitle">
+      <img class="hero-image" src="assets/images/hero-kingdom.png" alt="Regno fantastico tra montagne, rovine e isole sospese all'alba">
+      <div class="hero-shade"></div><div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <p class="kicker"><span></span> Andrea Di Silvestro presenta</p>
+        <h1 id="heroTitle">La storia di The Legend of Zelda<br><em>Tutti i giochi della saga</em></h1>
+        <p class="hero-lead">Attraversa la storia di Hyrule dalla creazione al futuro remoto. Segui la diramazione del tempo, apri ogni gioco come un libro e ricostruisci i legami tra eroi, principesse e regni dimenticati.</p>
+        <div class="hero-actions"><a class="button button-gold" href="#cronologia">Esplora la cronologia <span aria-hidden="true">↓</span></a><a class="button button-ghost" href="#storia">Inizia dalle origini</a></div>
+        <dl class="hero-stats" aria-label="Contenuti dell'atlante">
+          <div><dt id="gameCount">33</dt><dd>opere raccontate</dd></div><div><dt>3</dt><dd>rami ufficiali</dd></div><div><dt>240+</dt><dd>capitoli navigabili</dd></div><div><dt>Agg. 2026</dt><dd>cronologia verificata</dd></div>
+        </dl>
+      </div>
+      <a class="scroll-cue" href="#storia" aria-label="Scorri alla storia generale"><span></span>Scorri per entrare nella leggenda</a>
+    </section>
+
+    <section class="prologue band" aria-label="Introduzione"><div class="wrap prologue-grid">
+      <p class="dropcap">La storia di Zelda non è una retta. È una memoria che si spezza, si ripete e cambia forma: un regno fondato più volte, un male che ritorna con nomi diversi e un coraggio che non appartiene mai a una sola persona.</p>
+      <p>Questo atlante distingue ciò che Nintendo colloca ufficialmente, ciò che è collegato solo per racconto e ciò che vive in un universo parallelo. Ogni nodo è una porta: aprilo per leggere la storia completa, capitolo dopo capitolo.</p>
+    </div></section>
+
+    <section class="story-section section" id="storia" aria-labelledby="storyHeading"><div class="wrap">
+      <div class="section-heading split-heading"><div><p class="kicker dark"><span></span> Il grande racconto</p><h2 id="storyHeading">La storia generale di Hyrule</h2></div><p>Dodici capitoli, dalle dee creatrici alle fratture temporali e alla rinascita del regno. La lettura resta salvata su questo dispositivo.</p></div>
+      <div class="story-reader paper-panel">
+        <aside class="reader-sidebar" aria-label="Sommario della storia generale"><div class="reader-sidebar-head"><span>Sommario</span><strong id="storyReadTime">12 capitoli · circa 48 min</strong></div><ol id="storyToc"><li><button type="button" data-story-index="0" class="is-active is-read" aria-current="step"><span>La creazione e il dono delle dee</span></button></li><li><button type="button" data-story-index="1" class="is-read" aria-current="false"><span>Skyward Sword e la nascita dell’eroe</span></button></li><li><button type="button" data-story-index="2" aria-current="false"><span>Il regno, i Minish e la Quadrispada</span></button></li><li><button type="button" data-story-index="3" aria-current="false"><span>Ocarina of Time e i tre destini</span></button></li><li><button type="button" data-story-index="4" aria-current="false"><span>La sconfitta dell’eroe e il Mondo Oscuro</span></button></li><li><button type="button" data-story-index="5" aria-current="false"><span>Lorule, gli echi e il declino di Hyrule</span></button></li><li><button type="button" data-story-index="6" aria-current="false"><span>La luna, il crepuscolo e l’eredità nascosta</span></button></li><li><button type="button" data-story-index="7" aria-current="false"><span>Il Grande Mare e la nascita di un nuovo regno</span></button></li><li><button type="button" data-story-index="8" aria-current="false"><span>Eroi, reliquie e mondi riflessi</span></button></li><li><button type="button" data-story-index="9" aria-current="false"><span>Breath of the Wild e il regno in rovina</span></button></li><li><button type="button" data-story-index="10" aria-current="false"><span>L’Era della Calamità e il futuro alternativo</span></button></li><li><button type="button" data-story-index="11" aria-current="false"><span>Tears of the Kingdom e la Guerra dell’Esilio</span></button></li></ol></aside>
+        <article class="reader-article" id="storyArticle" aria-live="polite">
+
+          <div class="chapter-copy"><p class="chapter-number" id="storyEyebrow">Capitolo I · Prima di Hyrule</p><h3 id="storyTitle">La creazione e il dono delle dee</h3><div class="story-prose" id="storyBody"><p>La storia di Zelda comincia prima dei castelli, delle dinastie e perfino del nome Hyrule. Secondo il mito tramandato in Ocarina of Time, Din plasmò la terra, Nayru stabilì l’ordine e Farore generò la vita destinata ad abitarla. Al termine della creazione, le tre dee lasciarono nel mondo la Triforza: tre triangoli d’oro legati a Potere, Saggezza e Coraggio. La reliquia non giudica moralmente chi la tocca; amplifica un desiderio e riflette l’equilibrio interiore del suo possessore. Se le tre virtù non sono in armonia, la Triforza si divide e soltanto una parte rimane a chi l’ha reclamata. Nasce così il centro simbolico dell’intera saga: un potere assoluto che nessuno può controllare senza rivelare la propria natura.</p><p>La custodia della Triforza fu affidata alla dea Hylia. Quando il demone primordiale Mortiphera guidò le sue orde contro il mondo, Hylia sollevò in cielo una parte della terra e gli esseri umani che vi abitavano, sottraendoli alla guerra. Rimasta sulla superficie, combatté insieme alle tribù sopravvissute e riuscì a sigillare il nemico, ma comprese che il vincolo non sarebbe durato per sempre. Poiché le divinità non potevano usare direttamente la Triforza, preparò un piano destinato a compiersi attraverso esseri mortali: rinunciare alla propria natura divina, rinascere come Zelda e affidare il futuro al coraggio di un eroe capace di scegliere, fallire e rialzarsi.</p><p>Questo racconto originario fornisce alla saga un linguaggio comune, ma non trasforma ogni avventura nella ripetizione letterale della precedente. Link e Zelda indicano spesso persone diverse, separate da secoli o millenni; anche Ganondorf non è automaticamente la medesima incarnazione in ogni epoca. Ciò che ritorna è soprattutto una struttura: il potere che tenta di dominare, la saggezza che conserva la memoria e il coraggio che agisce quando ogni certezza è crollata. La cronologia di Zelda è quindi sia storia sia mito. Regni interi possono scomparire, i nomi dei luoghi possono migrare e gli eventi diventare leggende, mentre alcuni simboli continuano a riemergere come tracce di un passato più antico di qualunque archivio.</p></div><blockquote id="storyQuote">Prima dei regni, il mondo imparò a custodire un desiderio.</blockquote></div>
+          <footer class="chapter-footer"><button class="text-button" id="storyPrev" type="button" disabled="">← Capitolo precedente</button><div class="reader-progress"><span id="storyCounter">01 / 12</span><i><b id="storyProgress" style="width: 8.33333%;"></b></i></div><button class="text-button" id="storyNext" type="button">Capitolo successivo →</button></footer>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="era-strip" aria-label="Le grandi forme di Hyrule">
+      <article style="--era-image:url('assets/images/era-origini.png')"><span>01</span><div><small>Il cielo</small><h3>Origine e fondazione</h3></div></article>
+      <article style="--era-image:url('assets/images/era-mare.png')"><span>02</span><div><small>Il diluvio</small><h3>Memoria e rinascita</h3></div></article>
+      <article style="--era-image:url('assets/images/era-selvaggia.png')"><span>03</span><div><small>Il futuro remoto</small><h3>Rovine e ricostruzione</h3></div></article>
+    </section>
+
+    <section class="timeline-section section dark-section" id="cronologia" aria-labelledby="timelineHeading"><div class="timeline-glow" aria-hidden="true"></div><div class="wrap">
+      <div class="section-heading split-heading inverse"><div><p class="kicker"><span></span> La cronologia ufficiale</p><h2 id="timelineHeading">Il tempo si divide</h2></div><p>Dopo <em>Ocarina of Time</em>, il destino dell'Eroe del Tempo produce tre rami. I titoli moderni sono mostrati a parte quando Nintendo non dichiara un raccordo.</p></div>
+      <div class="timeline-toolbar" aria-label="Controlli cronologia">
+        <div class="segmented" role="group" aria-label="Ordine dei giochi"><button class="is-active" type="button" data-timeline-view="story" aria-pressed="true">Ordine narrativo</button><button type="button" data-timeline-view="release" aria-pressed="false">Pubblicazione</button></div>
+        <div class="timeline-filters" id="timelineFilters" aria-label="Filtra i rami">
+          <button class="filter-chip is-active" type="button" data-branch="all">Tutti</button><button class="filter-chip" type="button" data-branch="defeat"><i class="dot defeat"></i>Sconfitta</button><button class="filter-chip" type="button" data-branch="child"><i class="dot child"></i>Infanzia</button><button class="filter-chip" type="button" data-branch="adult"><i class="dot adult"></i>Età adulta</button><button class="filter-chip" type="button" data-branch="modern"><i class="dot modern"></i>Futuro remoto</button><button class="filter-chip" type="button" data-branch="parallel"><i class="dot parallel"></i>Altri mondi</button>
+        </div>
+        <div class="zoom-controls" role="group" aria-label="Dimensione cronologia"><button type="button" id="zoomOut" aria-label="Riduci">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn" aria-label="Ingrandisci">+</button><button type="button" id="zoomReset">Reimposta</button></div>
+      </div>
+      <div class="timeline-legend" aria-label="Legenda"><span><i class="line solid"></i>Collocazione ufficiale</span><span><i class="line dashed"></i>Relazione narrativa / alternativa</span><span><i class="ring"></i>Ramo non dichiarato</span></div>
+      <div class="timeline-scroll" id="timelineScroll" tabindex="0" aria-label="Cronologia interattiva; usa Maiusc e rotellina per scorrere orizzontalmente"><div id="timelineRoot" class="timeline-root" aria-live="polite"><div class="timeline-story">
+        <section><div class="timeline-group-label">01 · La storia condivisa</div><div class="timeline-trunk"><a class="timeline-node branch-shared" data-node-branch="shared" href="gioco.html?id=skyward-sword&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Skyward Sword">
+      <span class="node-top"><span class="node-index">01</span><span class="node-year">2011</span></span>
+      <strong>The Legend of Zelda: Skyward Sword</strong><small>Linea comune</small>
+    </a><a class="timeline-node branch-shared" data-node-branch="shared" href="gioco.html?id=the-minish-cap&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: The Minish Cap">
+      <span class="node-top"><span class="node-index">02</span><span class="node-year">2004</span></span>
+      <strong>The Legend of Zelda: The Minish Cap</strong><small>Linea comune</small>
+    </a><a class="timeline-node branch-shared" data-node-branch="shared" href="gioco.html?id=four-swords&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Four Swords">
+      <span class="node-top"><span class="node-index">03</span><span class="node-year">2002</span></span>
+      <strong>The Legend of Zelda: Four Swords</strong><small>Linea comune</small>
+    </a><a class="timeline-node branch-shared" data-node-branch="shared" href="gioco.html?id=ocarina-of-time&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Ocarina of Time">
+      <span class="node-top"><span class="node-index">04</span><span class="node-year">1998</span></span>
+      <strong>The Legend of Zelda: Ocarina of Time</strong><small>Linea comune</small>
+    </a></div><div class="split-marker"><span>Il destino dell’Eroe del Tempo</span></div></section>
+        <section class="branch-grid"><div class="branch-column branch-defeat"><h3><i class="dot defeat"></i>Eroe sconfitto<small>ramo ufficiale</small></h3><a class="timeline-node branch-defeat" data-node-branch="defeat" href="gioco.html?id=a-link-to-the-past&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: A Link to the Past">
+      <span class="node-top"><span class="node-index">01</span><span class="node-year">1991</span></span>
+      <strong>The Legend of Zelda: A Link to the Past</strong><small>Eroe sconfitto</small>
+    </a><a class="timeline-node branch-defeat" data-node-branch="defeat" href="gioco.html?id=links-awakening&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Link’s Awakening">
+      <span class="node-top"><span class="node-index">02</span><span class="node-year">1993</span></span>
+      <strong>The Legend of Zelda: Link’s Awakening</strong><small>Eroe sconfitto</small>
+    </a><a class="timeline-node branch-defeat" data-node-branch="defeat" href="gioco.html?id=oracle-of-ages&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Oracle of Ages">
+      <span class="node-top"><span class="node-index">03</span><span class="node-year">2001</span></span>
+      <strong>The Legend of Zelda: Oracle of Ages</strong><small>Eroe sconfitto</small>
+    </a><a class="timeline-node branch-defeat" data-node-branch="defeat" href="gioco.html?id=oracle-of-seasons&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Oracle of Seasons">
+      <span class="node-top"><span class="node-index">04</span><span class="node-year">2001</span></span>
+      <strong>The Legend of Zelda: Oracle of Seasons</strong><small>Eroe sconfitto</small>
+    </a><a class="timeline-node branch-defeat" data-node-branch="defeat" href="gioco.html?id=a-link-between-worlds&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: A Link Between Worlds">
+      <span class="node-top"><span class="node-index">05</span><span class="node-year">2013</span></span>
+      <strong>The Legend of Zelda: A Link Between Worlds</strong><small>Eroe sconfitto</small>
+    </a><a class="timeline-node branch-defeat" data-node-branch="defeat" href="gioco.html?id=tri-force-heroes&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Tri Force Heroes">
+      <span class="node-top"><span class="node-index">06</span><span class="node-year">2015</span></span>
+      <strong>The Legend of Zelda: Tri Force Heroes</strong><small>Eroe sconfitto</small>
+    </a><a class="timeline-node branch-defeat" data-node-branch="defeat" href="gioco.html?id=echoes-of-wisdom&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Echoes of Wisdom">
+      <span class="node-top"><span class="node-index">07</span><span class="node-year">2024</span></span>
+      <strong>The Legend of Zelda: Echoes of Wisdom</strong><small>Eroe sconfitto</small>
+    </a><a class="timeline-node branch-defeat" data-node-branch="defeat" href="gioco.html?id=the-legend-of-zelda&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda">
+      <span class="node-top"><span class="node-index">08</span><span class="node-year">1986</span></span>
+      <strong>The Legend of Zelda</strong><small>Eroe sconfitto</small>
+    </a><a class="timeline-node branch-defeat" data-node-branch="defeat" href="gioco.html?id=zelda-ii-the-adventure-of-link&amp;cap=1" aria-label="Apri la storia completa di Zelda II: The Adventure of Link">
+      <span class="node-top"><span class="node-index">09</span><span class="node-year">1987</span></span>
+      <strong>Zelda II: The Adventure of Link</strong><small>Eroe sconfitto</small>
+    </a></div><div class="branch-column branch-child"><h3><i class="dot child"></i>Era dell’infanzia<small>ramo ufficiale</small></h3><a class="timeline-node branch-child" data-node-branch="child" href="gioco.html?id=majoras-mask&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Majora’s Mask">
+      <span class="node-top"><span class="node-index">01</span><span class="node-year">2000</span></span>
+      <strong>The Legend of Zelda: Majora’s Mask</strong><small>Era dell’infanzia</small>
+    </a><a class="timeline-node branch-child" data-node-branch="child" href="gioco.html?id=twilight-princess&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Twilight Princess">
+      <span class="node-top"><span class="node-index">02</span><span class="node-year">2006</span></span>
+      <strong>The Legend of Zelda: Twilight Princess</strong><small>Era dell’infanzia</small>
+    </a><a class="timeline-node branch-child" data-node-branch="child" href="gioco.html?id=four-swords-adventures&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Four Swords Adventures">
+      <span class="node-top"><span class="node-index">03</span><span class="node-year">2004</span></span>
+      <strong>The Legend of Zelda: Four Swords Adventures</strong><small>Era dell’infanzia</small>
+    </a></div><div class="branch-column branch-adult"><h3><i class="dot adult"></i>Era dell’adulto<small>ramo ufficiale</small></h3><a class="timeline-node branch-adult" data-node-branch="adult" href="gioco.html?id=the-wind-waker&amp;cap=1" aria-label="A…26 tokens truncated…e esplicite, ma nessun raccordo ufficiale con uno dei tre rami classici. La linea tratteggiata indica una deviazione o un rapporto non lineare.</p><div class="timeline-row"><a class="timeline-node branch-modern" data-node-branch="modern" href="gioco.html?id=age-of-imprisonment&amp;cap=1" aria-label="Apri la storia completa di Hyrule Warriors: L’Era dell’Esilio">
+      <span class="node-top"><span class="node-index">01</span><span class="node-year">2025</span></span>
+      <strong>Hyrule Warriors: L’Era dell’Esilio</strong><small>Futuro remoto</small>
+    </a><a class="timeline-node branch-modern" data-node-branch="modern" href="gioco.html?id=breath-of-the-wild&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Breath of the Wild">
+      <span class="node-top"><span class="node-index">02</span><span class="node-year">2017</span></span>
+      <strong>The Legend of Zelda: Breath of the Wild</strong><small>Futuro remoto</small>
+    </a><a class="timeline-node branch-modern" data-node-branch="modern" href="gioco.html?id=tears-of-the-kingdom&amp;cap=1" aria-label="Apri la storia completa di The Legend of Zelda: Tears of the Kingdom">
+      <span class="node-top"><span class="node-index">03</span><span class="node-year">2023</span></span>
+      <strong>The Legend of Zelda: Tears of the Kingdom</strong><small>Futuro remoto</small>
+    </a><a class="timeline-node branch-alternate" data-node-branch="alternate" href="gioco.html?id=age-of-calamity&amp;cap=1" aria-label="Apri la storia completa di Hyrule Warriors: L’Era della Calamità">
+      <span class="node-top"><span class="node-index">04</span><span class="node-year">2020</span></span>
+      <strong>Hyrule Warriors: L’Era della Calamità</strong><small>Storia alternativa</small>
+    </a></div></section>
+        <section class="parallel-block"><div class="timeline-group-label">03 · Altri mondi, spin-off e opere licenziate</div><div class="timeline-row"><a class="timeline-node branch-parallel" data-node-branch="parallel" href="gioco.html?id=hyrule-warriors&amp;cap=1" aria-label="Apri la storia completa di Hyrule Warriors">
+      <span class="node-top"><span class="node-index">01</span><span class="node-year">2014</span></span>
+      <strong>Hyrule Warriors</strong><small>Altro mondo</small>
+    </a><a class="timeline-node branch-parallel" data-node-branch="parallel" href="gioco.html?id=cadence-of-hyrule&amp;cap=1" aria-label="Apri la storia completa di Cadence of Hyrule">
+      <span class="node-top"><span class="node-index">02</span><span class="node-year">2019</span></span>
+      <strong>Cadence of Hyrule</strong><small>Altro mondo</small>
+    </a><a class="timeline-node branch-parallel" data-node-branch="parallel" href="gioco.html?id=links-crossbow-training&amp;cap=1" aria-label="Apri la storia completa di Link’s Crossbow Training">
+      <span class="node-top"><span class="node-index">03</span><span class="node-year">2007</span></span>
+      <strong>Link’s Crossbow Training</strong><small>Altro mondo</small>
+    </a><a class="timeline-node branch-parallel" data-node-branch="parallel" href="gioco.html?id=tingles-rosy-rupeeland&amp;cap=1" aria-label="Apri la storia completa di Freshly-Picked Tingle’s Rosy Rupeeland">
+      <span class="node-top"><span class="node-index">04</span><span class="node-year">2006</span></span>
+      <strong>Freshly-Picked Tingle’s Rosy Rupeeland</strong><small>Altro mondo</small>
+    </a><a class="timeline-node branch-parallel" data-node-branch="parallel" href="gioco.html?id=bs-the-legend-of-zelda&amp;cap=1" aria-label="Apri la storia completa di BS The Legend of Zelda">
+      <span class="node-top"><span class="node-index">05</span><span class="node-year">1995</span></span>
+      <strong>BS The Legend of Zelda</strong><small>Altro mondo</small>
+    </a><a class="timeline-node branch-parallel" data-node-branch="parallel" href="gioco.html?id=ancient-stone-tablets&amp;cap=1" aria-label="Apri la storia completa di BS The Legend of Zelda: Ancient Stone Tablets">
+      <span class="node-top"><span class="node-index">06</span><span class="node-year">1997</span></span>
+      <strong>BS The Legend of Zelda: Ancient Stone Tablets</strong><small>Altro mondo</small>
+    </a><a class="timeline-node branch-parallel" data-node-branch="parallel" href="gioco.html?id=game-and-watch-zelda&amp;cap=1" aria-label="Apri la storia completa di Zelda Game &amp; Watch">
+      <span class="node-top"><span class="node-index">07</span><span class="node-year">1989</span></span>
+      <strong>Zelda Game &amp; Watch</strong><small>Altro mondo</small>
+    </a><a class="timeline-node branch-noncanon" data-node-branch="noncanon" href="gioco.html?id=link-the-faces-of-evil&amp;cap=1" aria-label="Apri la storia completa di Link: The Faces of Evil">
+      <span class="node-top"><span class="node-index">08</span><span class="node-year">1993</span></span>
+      <strong>Link: The Faces of Evil</strong><small>Non canonico</small>
+    </a><a class="timeline-node branch-noncanon" data-node-branch="noncanon" href="gioco.html?id=zelda-the-wand-of-gamelon&amp;cap=1" aria-label="Apri la storia completa di Zelda: The Wand of Gamelon">
+      <span class="node-top"><span class="node-index">09</span><span class="node-year">1993</span></span>
+      <strong>Zelda: The Wand of Gamelon</strong><small>Non canonico</small>
+    </a><a class="timeline-node branch-noncanon" data-node-branch="noncanon" href="gioco.html?id=zeldas-adventure&amp;cap=1" aria-label="Apri la storia completa di Zelda’s Adventure">
+      <span class="node-top"><span class="node-index">10</span><span class="node-year">1994</span></span>
+      <strong>Zelda’s Adventure</strong><small>Non canonico</small>
+    </a></div></section>
+      </div></div></div>
+      <div class="timeline-note"><span class="note-icon" aria-hidden="true">i</span><p><strong>Come leggere questa mappa.</strong> La corsia classica segue la cronologia pubblicata da Nintendo. <em>Echoes of Wisdom</em> è ora collocato ufficialmente nel ramo della sconfitta. <em>Breath of the Wild</em> e <em>Tears of the Kingdom</em> sono collegati tra loro, ma non assegnati ufficialmente a uno dei tre rami; le opere Warriors usano tratti diversi per dichiarare il loro rapporto narrativo.</p></div>
+    </div></section>
+
+    <section class="archive-section section" id="giochi" aria-labelledby="archiveHeading"><div class="wrap">
+      <div class="section-heading split-heading"><div><p class="kicker dark"><span></span> Biblioteca delle leggende</p><h2 id="archiveHeading">Ogni gioco, una storia</h2></div><p>Apri una scheda per accedere a otto capitoli, personaggi, luoghi, reliquie, temi e collegamenti con il resto della saga.</p></div>
+      <div class="archive-controls">
+        <label class="search-field"><span class="sr-only">Cerca nell'archivio</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input id="gameSearch" type="search" placeholder="Cerca titolo, luogo, personaggio…" autocomplete="off"></label>
+        <label class="select-field"><span class="sr-only">Filtra per tipo</span><select id="categoryFilter"><option value="all">Tutte le opere</option><option value="mainline">Serie principale</option><option value="warriors">Hyrule Warriors</option><option value="spinoff">Spin-off</option><option value="licensed">Licenziati / non canonici</option></select></label>
+        <label class="select-field"><span class="sr-only">Filtra per ramo</span><select id="branchFilter"><option value="all">Tutti i rami</option><option value="shared">Linea comune</option><option value="defeat">Eroe sconfitto</option><option value="child">Era dell'infanzia</option><option value="adult">Era dell'adulto</option><option value="modern">Futuro remoto</option><option value="alternate">Storie alternative</option><option value="parallel">Altri mondi</option><option value="noncanon">Non canonici</option></select></label>
+        <button class="filter-reset" id="resetFilters" type="button">Azzera filtri</button>
+      </div>
+      <div class="archive-result-line"><p id="archiveCount" aria-live="polite">33 opere trovate · pagina 1 di 4</p><button class="view-toggle" id="viewToggle" type="button" aria-label="Cambia vista archivio"><span></span><span></span><span></span></button></div><div class="game-grid" id="gameGrid"><article class="game-card">
+      <div class="game-card-media"><img src="assets/images/era-origini.png" alt="" loading="lazy"><span class="game-card-index">01</span><span class="status-badge official">Ufficiale</span></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>2011</span><span>Linea comune</span></div><h3>The Legend of Zelda: Skyward Sword</h3><p>Molto prima della fondazione di Hyrule, Link lascia Oltrenuvola per ritrovare Zelda sulla superficie. Il viaggio forgia la Spada Suprema, rivela il sacrificio di Hylia e pone le basi del conflitto ciclico della saga.</p><a class="game-card-link" href="gioco.html?id=skyward-sword&amp;cap=1" aria-label="Leggi la storia di The Legend of Zelda: Skyward Sword">8 capitoli · storia completa <span>→</span></a></div>
+    </article><article class="game-card">
+      <div class="game-card-media"><img src="assets/images/era-origini.png" alt="" loading="lazy"><span class="game-card-index">02</span><span class="status-badge official">Ufficiale</span></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>2004</span><span>Linea comune</span></div><h3>The Legend of Zelda: The Minish Cap</h3><p>Vaati spezza la Spada Minish e pietrifica Zelda cercando la Forza Dorata. Con l’aiuto del cappello parlante Ezero, Link impara a rimpicciolirsi, incontra i Minish e riforgia la lama destinata a diventare la Quadrispada.</p><a class="game-card-link" href="gioco.html?id=the-minish-cap&amp;cap=1" aria-label="Leggi la storia di The Legend of Zelda: The Minish Cap">8 capitoli · storia completa <span>→</span></a></div>
+    </article><article class="game-card">
+      <div class="game-card-media"><img src="assets/images/era-origini.png" alt="" loading="lazy"><span class="game-card-index">03</span><span class="status-badge official">Ufficiale</span></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>2002</span><span>Linea comune</span></div><h3>The Legend of Zelda: Four Swords</h3><p>Il sigillo di Vaati cede e il mago rapisce Zelda. Estraendo la Quadrispada, Link si divide in quattro eroi che devono cooperare per ottenere le chiavi del palazzo e imprigionare nuovamente il nemico.</p><a class="game-card-link" href="gioco.html?id=four-swords&amp;cap=1" aria-label="Leggi la storia di The Legend of Zelda: Four Swords">8 capitoli · storia completa <span>→</span></a></div>
+    </article><article class="game-card">
+      <div class="game-card-media"><img src="assets/images/hero-kingdom.png" alt="" loading="lazy"><span class="game-card-index">04</span><span class="status-badge official">Ufficiale</span></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>1998</span><span>Linea comune</span></div><h3>The Legend of Zelda: Ocarina of Time</h3><p>Un giovane cresciuto fra i Kokiri tenta di fermare Ganondorf, ma l’apertura del Sacro Reame consegna al nemico sette anni di dominio. Il finale è il punto di diramazione della cronologia ufficiale.</p><a class="game-card-link" href="gioco.html?id=ocarina-of-time&amp;cap=1" aria-label="Leggi la storia di The Legend of Zelda: Ocarina of Time">8 capitoli · storia completa <span>→</span></a></div>
+    </article><article class="game-card">
+      <div class="game-card-media"><img src="assets/images/hero-kingdom.png" alt="" loading="lazy"><span class="game-card-index">05</span><span class="status-badge official">Ufficiale</span></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>1991</span><span>Eroe sconfitto</span></div><h3>The Legend of Zelda: A Link to the Past</h3><p>Nel ramo della sconfitta, Ganon è sigillato con la Triforza nel Sacro Reame corrotto. Generazioni dopo, Link attraversa Mondo della Luce e Mondo Oscuro per salvare Zelda, liberare sette fanciulle e strappare la reliquia al Re del Male.</p><a class="game-card-link" href="gioco.html?id=a-link-to-the-past&amp;cap=1" aria-label="Leggi la storia di The Legend of Zelda: A Link to the Past">8 capitoli · storia completa <span>→</span></a></div>
+    </article><article class="game-card">
+      <div class="game-card-media"><img src="assets/images/hero-kingdom.png" alt="" loading="lazy"><span class="game-card-index">06</span><span class="status-badge official">Ufficiale</span></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>1993</span><span>Eroe sconfitto</span></div><h3>The Legend of Zelda: Link’s Awakening</h3><p>Naufragato su Koholint, Link deve risvegliare il Pesce Vento per tornare a casa. La scoperta che l’isola è un sogno trasforma la fuga in una scelta dolorosa: salvarsi significa cancellare il mondo e le persone incontrate.</p><a class="game-card-link" href="gioco.html?id=links-awakening&amp;cap=1" aria-label="Leggi la storia di The Legend of Zelda: Link’s Awakening">8 capitoli · storia completa <span>→</span></a></div>
+    </article><article class="game-card">
+      <div class="game-card-media"><img src="assets/images/era-origini.png" alt="" loading="lazy"><span class="game-card-index">07</span><span class="status-badge official">Ufficiale</span></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>2001</span><span>Eroe sconfitto</span></div><h3>The Legend of Zelda: Oracle of Ages</h3><p>La Triforza invia Link a Labrynna, dove la maga Veran possiede Nayru, Oracolo del Tempo, e altera il passato. Per ristabilire il flusso della storia, l’eroe viaggia fra due epoche e raccoglie le otto Essenze del Tempo.</p><a class="game-card-link" href="gioco.html?id=oracle-of-ages&amp;cap=1" aria-label="Leggi la storia di The Legend of Zelda: Oracle of Ages">8 capitoli · storia completa <span>→</span></a></div>
+    </article><article class="game-card">
+      <div class="game-card-media"><img src="assets/images/era-origini.png" alt="" loading="lazy"><span class="game-card-index">08</span><span class="status-badge official">Ufficiale</span></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>2001</span><span>Eroe sconfitto</span></div><h3>The Legend of Zelda: Oracle of Seasons</h3><p>A Holodrum, il generale Onox rapisce Din, Oracolo delle Stagioni, e fa sprofondare il suo tempio. Link deve dominare primavera, estate, autunno e inverno per riunire le otto Essenze della Natura e fermare il rito della distruzione.</p><a class="game-card-link" href="gioco.html?id=oracle-of-seasons&amp;cap=1" aria-label="Leggi la storia di The Legend of Zelda: Oracle of Seasons">8 capitoli · storia completa <span>→</span></a></div>
+    </article><article class="game-card">
+      <div class="game-card-media"><img src="assets/images/hero-kingdom.png" alt="" loading="lazy"><span class="game-card-index">09</span><span class="status-badge official">Ufficiale</span></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>2013</span><span>Eroe sconfitto</span></div><h3>The Legend of Zelda: A Link Between Worlds</h3><p>Yuga trasforma le vittime in dipinti e usa Zelda per risvegliare Ganon, mentre Link acquisisce il potere di muoversi sulle pareti. Oltre le crepe lo attende Lorule, un regno morente la cui principessa vuole la Triforza di Hyrule.</p><a class="game-card-link" href="gioco.html?id=a-link-between-worlds&amp;cap=1" aria-label="Leggi la storia di The Legend of Zelda: A Link Between Worlds">8 capitoli · storia completa <span>→</span></a></div>
+    </article></div><nav class="pagination" id="archivePagination" aria-label="Pagine dell'archivio"><button type="button" data-page="0" disabled="" aria-label="Pagina precedente">←</button><button type="button" data-page="1" class="is-active" aria-label="Pagina 1" aria-current="page">1</button><button type="button" data-page="2" class="" aria-label="Pagina 2">2</button><button type="button" data-page="3" class="" aria-label="Pagina 3">3</button><button type="button" data-page="4" class="" aria-label="Pagina 4">4</button><button type="button" data-page="2" aria-label="Pagina successiva">→</button></nav>
+    </div></section>
+
+    <section class="method-section section" id="fonti" aria-labelledby="methodHeading"><div class="wrap method-grid">
+      <div class="method-copy"><p class="kicker dark"><span></span> Atlante critico</p><h2 id="methodHeading">Fatti, legami e ipotesi non sono la stessa cosa.</h2><p>La saga usa reincarnazioni, mondi paralleli e viaggi nel tempo. Per non trasformare una teoria in “canone”, ogni gioco riceve uno stato editoriale visibile e ogni collegamento è descritto con il suo grado di certezza.</p><a class="button button-ink" href="https://zelda.nintendo.com/about/" target="_blank" rel="noreferrer">Consulta la timeline Nintendo <span aria-hidden="true">↗</span></a></div>
+      <div class="method-cards"><article><span class="status-badge official">Ufficiale</span><h3>Posizione dichiarata</h3><p>Il gioco compare nel diagramma cronologico Nintendo in un punto preciso.</p></article><article><span class="status-badge unplaced">Ramo non dichiarato</span><h3>Connessione certa, raccordo aperto</h3><p>La relazione tra due opere è esplicita, ma non il ramo classico a cui appartengono.</p></article><article><span class="status-badge alternate">Alternativa</span><h3>Storia divergente</h3><p>Il racconto modifica eventi noti o vive in una continuità parallela.</p></article></div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-grid">
+    <div><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>HYRULE</strong><small>ATLANTE NARRATIVO</small></span></a><p>Un progetto editoriale non ufficiale, realizzato con testi e illustrazioni originali per orientarsi nella storia della saga.</p></div>
+    <div><h2>Esplora</h2><a href="#storia">Storia generale</a><a href="#cronologia">Timeline</a><a href="#giochi">Archivio giochi</a></div>
+    <div><h2>Fonti primarie</h2><a href="https://zelda.nintendo.com/about/" target="_blank" rel="noreferrer">Zelda — About ↗</a><a href="https://www.nintendo.com/jp/character/zelda/en/history/index.html" target="_blank" rel="noreferrer">Nintendo — History ↗</a><a href="https://zelda.nintendo.com/tears-of-the-kingdom/" target="_blank" rel="noreferrer">Tears of the Kingdom ↗</a></div>
+    <div class="footer-seal"><span aria-hidden="true">◇</span><p>The Legend of Zelda e i relativi nomi appartengono a Nintendo. Nessuna affiliazione o approvazione è implicata.</p></div>
+  </div><div class="wrap footer-bottom"><span>Hyrule · Edizione 2026 · Andrea Di Silvestro</span><a href="#top">Torna all'inizio ↑</a></div></footer>
+
+  <dialog class="search-dialog" id="searchDialog" aria-labelledby="searchDialogTitle"><form method="dialog"><button class="dialog-close" aria-label="Chiudi ricerca">×</button></form><p class="kicker dark"><span></span> Ricerca globale</p><h2 id="searchDialogTitle">Dove vuoi tornare?</h2><label class="search-field search-field-large"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input id="globalSearch" type="search" placeholder="Prova “Ocarina”, “Zelda” o “mare”…" autocomplete="off"></label><div id="globalSearchResults" class="global-results"><p>Digita almeno due lettere per cercare giochi, personaggi e luoghi.</p></div></dialog>
+  <noscript><div class="noscript">Questo atlante usa JavaScript per la cronologia e le pagine interattive. Attivalo per esplorare tutti i contenuti.</div></noscript>
+  <script src="data.js"></script><script src="app.js"></script>
+
+
+</body></html>
+
+

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="La storia completa di ogni gioco di The Legend of Zelda, in otto capitoli interattivi.">
+  <meta name="author" content="Andrea Di Silvestro">
+  <meta name="theme-color" content="#102c20">
+  <title>Storia del gioco — Hyrule</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#reader">Vai alla storia</a>
+  <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Hyrule, homepage">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>HYRULE</strong><small>ATLANTE NARRATIVO · ANDREA DI SILVESTRO</small></span>
+    </a>
+    <button class="menu-toggle icon-control" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav"><span class="sr-only">Apri il menu</span><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
+      <a href="index.html#storia">STORIA GENERALE</a>
+      <a href="index.html#cronologia">CRONOLOGIA</a>
+      <a href="index.html#giochi">GIOCHI</a>
+      <a href="index.html#fonti">METODO E FONTI</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-control" href="index.html#giochi" aria-label="Torna all'archivio giochi">←</a>
+      <button class="icon-control" id="themeToggle" type="button" aria-label="Cambia tema"><span aria-hidden="true">◔</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="game-hero" aria-labelledby="gameTitle">
+      <img id="gameHero" src="assets/images/hero-kingdom.png" alt="">
+      <div class="game-hero-shade" aria-hidden="true"></div>
+      <div class="wrap game-hero-content">
+        <nav class="breadcrumbs" aria-label="Percorso"><a href="index.html">Home</a><span>·</span><a href="index.html#giochi">Giochi</a><span>·</span><span id="gameCrumb">Storia</span></nav>
+        <div class="game-status-row"><span class="status-badge official" id="gameStatus">Ufficiale</span><span class="status-badge unplaced" id="gameBranch">Linea comune</span></div>
+        <h1 id="gameTitle">La leggenda</h1>
+        <p id="gameSubtitle">Otto capitoli per ricostruire la storia, i personaggi e l’eredità di questa avventura.</p>
+        <dl class="game-meta">
+          <div><dt>Anno</dt><dd id="gameYear">—</dd></div>
+          <div><dt>Era</dt><dd id="gameEra">—</dd></div>
+          <div><dt>Piattaforme</dt><dd id="gamePlatforms">—</dd></div>
+          <div><dt>Categoria</dt><dd id="gameCategory">—</dd></div>
+        </dl>
+        <a class="primary-button" href="#reader">Inizia la storia <span>↓</span></a>
+      </div>
+    </section>
+
+    <section class="game-intro" aria-labelledby="introTitle">
+      <div class="wrap game-intro-grid">
+        <h2 id="introTitle">In breve</h2>
+        <p id="gameSummary">La cronaca completa verrà caricata dall’archivio.</p>
+        <aside class="resume-card" aria-live="polite"><span>Progresso personale</span><strong id="readProgressText">0 capitoli su 8</strong><small>Salvato sul dispositivo</small></aside>
+      </div>
+    </section>
+
+    <section class="section game-reader-section" id="reader" aria-labelledby="chapterTitle">
+      <div class="wrap game-reader-layout">
+        <aside class="game-toc-panel toc-sticky" aria-label="Indice dei capitoli">
+          <div class="panel-heading"><span>INDICE DEL RACCONTO</span><strong>8 capitoli</strong></div>
+          <ol id="gameToc"></ol>
+          <a class="timeline-return" href="index.html#cronologia"><span>Torna alla timeline</span><span>←</span></a>
+        </aside>
+
+        <article class="game-chapter">
+          <div class="chapter-utility">
+            <div><span id="chapterCounter">01 / 08</span><i aria-hidden="true"><b id="chapterProgress" style="width:12.5%"></b></i></div>
+            <div class="utility-actions">
+              <button class="compact-button" id="spoilerToggle" type="button" aria-pressed="true">Spoiler protetti</button>
+              <button class="compact-button" id="markRead" type="button">Segna come letto</button>
+            </div>
+          </div>
+
+          <div class="game-chapter-copy">
+            <p class="chapter-number" id="chapterEyebrow">Capitolo I</p>
+            <h2 id="chapterTitle">La chiamata</h2>
+            <div id="chapterBody" class="story-prose"></div>
+            <div class="spoiler-curtain" id="spoilerCurtain" hidden>
+              <span aria-hidden="true">◇</span><h3>Capitolo protetto</h3>
+              <p>Da qui il racconto entra negli avvenimenti conclusivi. Puoi rivelarlo solo per questa lettura.</p>
+              <button id="revealSpoiler" type="button">Rivela il capitolo</button>
+            </div>
+          </div>
+
+          <section class="lore-section" aria-labelledby="loreTitle">
+            <div class="mini-heading"><div><span>APPUNTI D’ARCHIVIO</span><h2 id="loreTitle">Persone, luoghi e simboli</h2></div><span>Dettagli senza filtri</span></div>
+            <div class="lore-grid" id="loreGrid"></div>
+          </section>
+
+          <nav class="chapter-nav" aria-label="Navigazione tra capitoli">
+            <a class="chapter-nav-card" id="prevChapter" href="#"><span><small>Capitolo precedente</small><strong id="prevChapterTitle">—</strong></span><span>←</span></a>
+            <a class="chapter-nav-card" id="nextChapter" href="#"><span><small>Capitolo successivo</small><strong id="nextChapterTitle">—</strong></span><span>→</span></a>
+          </nav>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dark-section" aria-labelledby="relatedTitle">
+      <div class="wrap">
+        <div class="section-heading light-heading"><div><p class="eyebrow">LEGAMI NEL TEMPO</p><h2 id="relatedTitle">Cronache collegate</h2></div><p>Altri racconti che condividono personaggi, ere o conseguenze con questa avventura.</p></div>
+        <div class="related-grid" id="relatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer compact-footer"><div class="wrap footer-bottom"><span>Hyrule · Progetto editoriale di Andrea Di Silvestro</span><div><a href="index.html#cronologia">Cronologia</a><a href="index.html#giochi">Tutti i giochi</a><a href="#top">Torna su ↑</a></div></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Questa pagina usa JavaScript per organizzare i capitoli. Attivalo per leggere la storia.</div></noscript>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+
+
