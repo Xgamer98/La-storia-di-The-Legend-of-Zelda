@@ -216,7 +216,7 @@
 
     const card = (game, index) => `<article class="game-card">
       <div class="game-card-media"><img src="${escapeHTML(game.image || "assets/images/hero-kingdom.png")}" alt="" loading="lazy"><span class="game-card-index">${String(index + 1).padStart(2, "0")}</span><span class="status-badge ${statusClass(game.status)}">${escapeHTML(statusLabels[game.status] || game.status || "Archivio")}</span></div>
-      <div class="game-card-copy"><div class="game-card-meta"><span>${escapeHTML(game.year || "—")}</span><span>${escapeHTML(branchLabels[game.branch] || categoryLabels[game.category] || "Opera")}</span></div><h3>${escapeHTML(game.title)}</h3><p>${escapeHTML(game.summary || "Apri la scheda per leggere la storia completa.")}</p><a class="game-card-link" href="gioco.html?id=${encodeURIComponent(game.slug)}&cap=1" aria-label="Leggi la storia di ${escapeHTML(game.title)}">8 capitoli · storia completa <span>→</span></a></div>
+      <div class="game-card-copy"><div class="game-card-meta"><span>${escapeHTML(game.year || "—")}</span><span>${escapeHTML(branchLabels[game.branch] || categoryLabels[game.category] || "Opera")}</span></div><h3>${escapeHTML(game.title)}</h3><p>${escapeHTML(game.summary || "Apri la scheda per leggere la storia completa.")}</p><a class="game-card-link" href="gioco.html?id=${encodeURIComponent(game.slug)}&cap=1" aria-label="Leggi la storia di ${escapeHTML(game.title)}">8 pagine · storia completa <span>→</span></a></div>
     </article>`;
 
     const render = () => {

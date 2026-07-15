@@ -1,0 +1,1 @@
+Per avviare il programma aprire la cartella dist e aprire il file eseguibile "La storia di The Legend of Zelda 2.0.0.exe".

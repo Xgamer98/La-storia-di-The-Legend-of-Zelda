@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="La storia completa di ogni gioco di The Legend of Zelda, in otto capitoli interattivi.">
+  <meta name="description" content="La storia completa e la mappa di ogni gioco di The Legend of Zelda, in otto lunghe pagine narrative interattive.">
   <meta name="author" content="Andrea Di Silvestro">
   <meta name="theme-color" content="#102c20">
   <title>Storia del gioco — Hyrule</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="audio.css">
 </head>
 <body>
-  <a class="skip-link" href="#reader">Vai alla storia</a>
+  <a class="skip-link" href="#reader">Vai alla storia e alla mappa</a>
   <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
@@ -39,7 +40,7 @@
         <nav class="breadcrumbs" aria-label="Percorso"><a href="index.html">Home</a><span>·</span><a href="index.html#giochi">Giochi</a><span>·</span><span id="gameCrumb">Storia</span></nav>
         <div class="game-status-row"><span class="status-badge official" id="gameStatus">Ufficiale</span><span class="status-badge unplaced" id="gameBranch">Linea comune</span></div>
         <h1 id="gameTitle">La leggenda</h1>
-        <p id="gameSubtitle">Otto capitoli per ricostruire la storia, i personaggi e l’eredità di questa avventura.</p>
+        <p id="gameSubtitle">Otto pagine narrative complete e una mappa interattiva per ricostruire tutta la storia di questa avventura.</p>
         <dl class="game-meta">
           <div><dt>Anno</dt><dd id="gameYear">—</dd></div>
           <div><dt>Era</dt><dd id="gameEra">—</dd></div>
@@ -60,13 +61,24 @@
 
     <section class="section game-reader-section" id="reader" aria-labelledby="chapterTitle">
       <div class="wrap game-reader-layout">
-        <aside class="game-toc-panel toc-sticky" aria-label="Indice dei capitoli">
-          <div class="panel-heading"><span>INDICE DEL RACCONTO</span><strong>8 capitoli</strong></div>
+        <aside class="game-toc-panel toc-sticky" aria-label="Indice del racconto e mappa">
+          <div class="panel-heading"><span>INDICE DEL RACCONTO</span><strong>8 pagine + mappa</strong></div>
+          <section class="full-audio-card" aria-labelledby="fullAudioTitle">
+            <p>EDIZIONE AUDIO · VOCE ELSA</p>
+            <h2 id="fullAudioTitle">L&rsquo;intera saga, senza interruzioni</h2>
+            <span>33 giochi · 264 capitoli · 11 ore e 14 minuti</span>
+            <button id="fullAudioToggle" type="button" aria-controls="audioDock" aria-pressed="false">
+              <span id="fullAudioIcon" aria-hidden="true">▶</span>
+              <span id="fullAudioLabel">Avvia tutti i 264 audio</span>
+            </button>
+            <div class="full-audio-progress" aria-hidden="true"><i id="fullAudioProgress"></i></div>
+            <small id="fullAudioStatus" role="status">Playlist automatica pronta · tracce 001–264</small>
+          </section>
           <ol id="gameToc"></ol>
           <a class="timeline-return" href="index.html#cronologia"><span>Torna alla timeline</span><span>←</span></a>
         </aside>
 
-        <article class="game-chapter">
+        <article class="game-chapter" id="gameChapter">
           <div class="chapter-utility">
             <div><span id="chapterCounter">01 / 08</span><i aria-hidden="true"><b id="chapterProgress" style="width:12.5%"></b></i></div>
             <div class="utility-actions">
@@ -74,6 +86,18 @@
               <button class="compact-button" id="markRead" type="button">Segna come letto</button>
             </div>
           </div>
+
+          <section class="chapter-audio-card" id="chapterAudioPanel" aria-labelledby="chapterAudioTitle">
+            <div>
+              <p>EDIZIONE AUDIO · VOCE ELSA · <span id="chapterAudioNumber">TRACCIA 001 / 264</span></p>
+              <h2 id="chapterAudioTitle">Ascolta questa pagina</h2>
+              <strong id="chapterAudioName">La chiamata</strong>
+            </div>
+            <button id="chapterAudioToggle" type="button" aria-controls="audioDock" aria-pressed="false">
+              <span id="chapterAudioIcon" aria-hidden="true">▶</span>
+              <span id="chapterAudioLabel">Avvia questo capitolo</span>
+            </button>
+          </section>
 
           <div class="game-chapter-copy">
             <p class="chapter-number" id="chapterEyebrow">Capitolo I</p>
@@ -86,14 +110,14 @@
             </div>
           </div>
 
-          <section class="lore-section" aria-labelledby="loreTitle">
+          <section class="lore-section" id="loreSection" aria-labelledby="loreTitle">
             <div class="mini-heading"><div><span>APPUNTI D’ARCHIVIO</span><h2 id="loreTitle">Persone, luoghi e simboli</h2></div><span>Dettagli senza filtri</span></div>
             <div class="lore-grid" id="loreGrid"></div>
           </section>
 
-          <nav class="chapter-nav" aria-label="Navigazione tra capitoli">
-            <a class="chapter-nav-card" id="prevChapter" href="#"><span><small>Capitolo precedente</small><strong id="prevChapterTitle">—</strong></span><span>←</span></a>
-            <a class="chapter-nav-card" id="nextChapter" href="#"><span><small>Capitolo successivo</small><strong id="nextChapterTitle">—</strong></span><span>→</span></a>
+          <nav class="chapter-nav" aria-label="Navigazione tra capitoli e mappa">
+            <a class="chapter-nav-card" id="prevChapter" href="#"><span><small>Pagina precedente</small><strong id="prevChapterTitle">—</strong></span><span>←</span></a>
+            <a class="chapter-nav-card" id="nextChapter" href="#"><span><small>Pagina successiva</small><strong id="nextChapterTitle">—</strong></span><span>→</span></a>
           </nav>
         </article>
       </div>
@@ -108,10 +132,31 @@
   </main>
 
   <footer class="site-footer compact-footer"><div class="wrap footer-bottom"><span>Hyrule · Progetto editoriale di Andrea Di Silvestro</span><div><a href="index.html#cronologia">Cronologia</a><a href="index.html#giochi">Tutti i giochi</a><a href="#top">Torna su ↑</a></div></div></footer>
+  <aside class="audio-dock" id="audioDock" aria-label="Lettore audio dell’atlante" hidden>
+    <div class="audio-dock-copy">
+      <span id="audioModeLabel">ORA IN ASCOLTO</span>
+      <strong id="audioNowPlaying" aria-live="polite">Seleziona un capitolo da ascoltare</strong>
+      <a id="audioPageLink" href="#" target="_blank" rel="noreferrer" hidden>Apri la pagina del capitolo ↗</a>
+    </div>
+    <audio id="storyAudio" controls preload="metadata">Il browser non supporta la riproduzione audio.</audio>
+    <div class="audio-dock-actions">
+      <button id="audioPrevious" type="button" title="Riproduci la traccia precedente" disabled>← <span>Precedente</span></button>
+      <button id="audioNext" type="button" title="Riproduci la traccia successiva" disabled><span>Successiva</span> →</button>
+      <button id="audioRestart" type="button" title="Ricomincia dall’inizio">↶ <span>Ricomincia</span></button>
+      <button id="audioClose" type="button" title="Chiudi il lettore">× <span>Chiudi</span></button>
+    </div>
+  </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <noscript><div class="noscript">Questa pagina usa JavaScript per organizzare i capitoli. Attivalo per leggere la storia.</div></noscript>
+  <noscript><div class="noscript">Questa pagina usa JavaScript per organizzare capitoli e mappe. Attivalo per esplorare l’atlante.</div></noscript>
   <script src="data.js"></script>
+  <script src="maps.js"></script>
+  <script src="stories-origins.js"></script>
+  <script src="stories-branches.js"></script>
+  <script src="stories-spinoffs.js"></script>
+  <script src="stories-spinoffs-expanded.js"></script>
+  <script src="audio.js"></script>
   <script src="game.js"></script>
+  <script src="audio-playlist.js"></script>
 </body>
 </html>
 

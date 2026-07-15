@@ -2,6 +2,8 @@
   "use strict";
 
   var codex = window.ZELDA_CODEX || { games: [] };
+  var storyArchive = window.ZELDA_STORY_CHAPTERS || {};
+  var storySourceArchive = window.ZELDA_STORY_SOURCES || {};
   var games = Array.isArray(codex.games) ? codex.games : [];
   var params = new URL(window.location.href).searchParams;
   var requestedSlug = params.get("id") || "skyward-sword";
@@ -10,61 +12,24 @@
   var $ = function (selector, root) { return (root || document).querySelector(selector); };
   var $$ = function (selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); };
   var roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
-  function chapterTitleFromBeat(beat, index) {
-    var text = String(beat || "").toLocaleLowerCase("it");
-    var mentioned = function (values) {
-      return (values || []).map(function (value) {
-        return { label: String(value), at: text.indexOf(String(value).toLocaleLowerCase("it")) };
-      }).filter(function (item) { return item.at >= 0; }).sort(function (a, b) { return a.at - b.at; }).map(function (item) {
-        return item.label.charAt(0).toLocaleUpperCase("it") + item.label.slice(1);
-      });
-    };
-    var characters = mentioned(game.characters);
-    var places = mentioned(game.locations);
-    var artifacts = mentioned(game.artifacts);
-    var themes = mentioned(game.themes);
-    var subject = characters[0] || (game.characters || [])[0] || game.title || "la leggenda";
-    var isVillain = function (name) {
-      return /(ganon|ganondorf|vaati|ghirahim|mortiphera|majora|zanto|bellum|malladus|veran|onox|yuga|astor|cia|octavo|agahnim|incubo|lady)/i.test(name);
-    };
-    var villain = characters.find(isVillain);
-    var ally = characters.find(function (name) { return !/^(link|zelda)$/i.test(name) && !isVillain(name); });
-    var place = places[0];
-    var artifact = artifacts[0];
-    var theme = themes[0];
-    var di = function (label) {
-      var value = String(label); var lower = value.toLocaleLowerCase("it");
-      if (lower.indexOf("il ") === 0) return "del " + value.slice(3);
-      if (lower.indexOf("lo ") === 0) return "dello " + value.slice(3);
-      if (lower.indexOf("la ") === 0) return "della " + value.slice(3);
-      if (lower.indexOf("i ") === 0) return "dei " + value.slice(2);
-      if (lower.indexOf("gli ") === 0) return "degli " + value.slice(4);
-      if (lower.indexOf("le ") === 0) return "delle " + value.slice(3);
-      if (/^l['’]/.test(lower)) return "dell'" + value.slice(2);
-      return "di " + value;
-    };
-    var a = function (label) {
-      var value = String(label); var lower = value.toLocaleLowerCase("it");
-      if (lower.indexOf("il ") === 0) return "al " + value.slice(3);
-      if (lower.indexOf("lo ") === 0) return "allo " + value.slice(3);
-      if (lower.indexOf("la ") === 0) return "alla " + value.slice(3);
-      if (/^l['’]/.test(lower)) return "all'" + value.slice(2);
-      return "a " + value;
-    };
-    var titles = [
-      villain ? "La minaccia " + di(villain) : place ? "L'inizio: " + place : "Il richiamo " + di(subject),
-      artifact ? "La scoperta: " + artifact : ally ? "L'incontro con " + ally : place ? "Verso " + place : "La scelta " + di(subject),
-      artifact ? "La ricerca: " + artifact : place ? "Il viaggio verso " + place : ally ? "L'alleanza con " + ally : "La missione " + di(subject),
-      villain ? "L'ombra " + di(villain) : artifact ? "Il potere: " + artifact : place ? "La crisi: " + place : "La crisi " + di(subject),
-      artifact ? "La verit\u00E0: " + artifact : villain ? "Il piano " + di(villain) : ally ? "Il patto con " + ally : theme ? "Il nodo: " + theme : "La svolta " + di(subject),
-      place ? "La prova: " + place : artifact ? "La forza: " + artifact : ally ? "Il segreto " + di(ally) : theme ? "Il prezzo: " + theme : "La prova decisiva",
-      villain ? "Lo scontro con " + villain : place ? "La battaglia: " + place : artifact ? "La prova finale: " + artifact : "La resa dei conti",
-      artifact ? "L'eredit\u00E0: " + artifact : place ? "Il destino: " + place : "Il futuro " + di(subject)
-    ];
-    return titles[index] || titles[0];
+  function countStoryWords(paragraphs) {
+    return paragraphs.join(" ").split(" ").filter(function (word) {
+      return word.trim().length > 0;
+    }).length;
   }
 
-  var chapterNames = (Array.isArray(game.beats) ? game.beats : []).slice(0, 8).map(chapterTitleFromBeat);  while (chapterNames.length < 8) chapterNames.push((game.title || "La leggenda") + " - " + (chapterNames.length + 1));
+  var authoredChapters = Array.isArray(storyArchive[game.slug]) ? storyArchive[game.slug] : [];
+  var hasAuthoredStory = authoredChapters.length === 8 && authoredChapters.every(function (chapter) {
+    return chapter && typeof chapter.title === "string" && chapter.title.trim().length > 0 &&
+      Array.isArray(chapter.paragraphs) && chapter.paragraphs.length >= 5 &&
+      chapter.paragraphs.every(function (paragraph) {
+        return typeof paragraph === "string" && paragraph.trim().length > 0;
+      }) && countStoryWords(chapter.paragraphs) >= 300;
+  });
+  var chapterNames = hasAuthoredStory
+    ? authoredChapters.map(function (chapter) { return chapter.title.trim(); })
+    : roman.map(function (value, index) { return "Pagina " + (index + 1) + " non disponibile"; });
+  document.documentElement.dataset.storyEdition = hasAuthoredStory ? "integrale" : "non-disponibile";
   var branchLabels = {
     shared: "Linea comune",
     defeat: "Eroe sconfitto",
@@ -170,38 +135,39 @@
     return;
   }
 
-  var beats = Array.isArray(game.beats) ? game.beats.slice(0, 8) : [];
-  while (beats.length < 8) beats.push(game.summary || "La leggenda prosegue attraverso una nuova prova.");
-  var chapterCount = 8;
-  var current = Math.max(0, Math.min(chapterCount - 1, (Number(params.get("cap")) || 1) - 1));
+
+  var storyChapterCount = 8;
+  var mapPageIndex = storyChapterCount;
+  var pageCount = storyChapterCount + 1;
+  var pageNames = chapterNames.concat(["Mappa"]);
+  var gameMaps = Array.isArray((window.ZELDA_GAME_MAPS || {})[game.slug]) ? window.ZELDA_GAME_MAPS[game.slug] : [];
+  var requestedCap = params.get("cap");
+  var requestedIndex = requestedCap === "mappa" ? mapPageIndex : (Number(requestedCap) || 1) - 1;
+  var current = Math.max(0, Math.min(pageCount - 1, requestedIndex));
   var readKey = "hyrule-read-" + game.slug;
   var readChapters;
   try {
-    readChapters = new Set(JSON.parse(storage.get(readKey, "[]")));
+    readChapters = new Set(JSON.parse(storage.get(readKey, "[]")).filter(function (index) {
+      return Number.isInteger(index) && index >= 0 && index < storyChapterCount;
+    }));
   } catch (error) {
     readChapters = new Set();
   }
   var protectSpoilers = storage.get("hyrule-spoilers", "on") !== "off";
   var revealed = new Set();
+  var mapState = { index: 0, zoom: 1 };
 
   function chapterParagraphs(index) {
-    var beat = beats[index];
-    var previous = index > 0 ? beats[index - 1] : game.summary;
-    var next = index < beats.length - 1 ? beats[index + 1] : "le conseguenze di questa vittoria attraversano le epoche successive";
-    var characters = (game.characters || []).slice(0, 5).join(", ") || "i protagonisti della vicenda";
-    var locations = (game.locations || []).slice(0, 4).join(", ") || game.era;
-    var artifacts = (game.artifacts || []).slice(0, 4).join(", ") || "gli strumenti raccolti lungo il viaggio";
-    var themes = (game.themes || []).slice(0, 4).join(", ") || "coraggio, memoria e responsabilità";
-    return [
-      beat,
-      "Questo snodo acquista significato dentro " + game.era + ". Il passaggio precedente — " + previous + " — non resta un episodio isolato: modifica le priorità dell’eroe e prepara una scelta che coinvolge l’intero equilibrio del racconto.",
-      "La vicenda mette in relazione " + characters + ". Gli spostamenti fra " + locations + " trasformano il viaggio in una mappa di alleanze, perdite e scoperte; ogni luogo conserva una parte della memoria necessaria per comprendere ciò che sta realmente accadendo.",
-      "Anche " + artifacts + " non sono semplici ricompense. Il loro uso rende visibili i temi di " + themes + ". Da qui la narrazione conduce verso il passaggio successivo — " + next + " — e mostra come una singola decisione possa diventare leggenda, cronaca politica o ricordo personale."
-    ];
+    if (hasAuthoredStory) {
+      return authoredChapters[index].paragraphs.map(function (paragraph) {
+        return paragraph.trim();
+      });
+    }
+    return ["Il volume narrativo non è stato caricato correttamente. Ricarica la pagina per riprovare."];
   }
 
   function setupHero() {
-    document.title = game.title + " — Storia completa | Hyrule";
+    document.title = game.title + " — Storia e mappa | Hyrule";
     $("#gameHero").src = game.image || imageCycle[1];
     $("#gameTitle").textContent = game.title;
     $("#gameCrumb").textContent = game.title;
@@ -219,14 +185,17 @@
 
   function setupToc() {
     var toc = $("#gameToc");
-    toc.innerHTML = chapterNames.map(function (title, index) {
+    var chapters = chapterNames.map(function (title, index) {
       return '<li><a data-chapter="' + (index + 1) + '" href="gioco.html?id=' + encodeURIComponent(game.slug) + "&cap=" + (index + 1) + '"><span>' + escapeHTML(title) + "</span></a></li>";
     }).join("");
+    var mapEntry = '<li class="map-toc-item"><a class="toc-map-link" data-chapter="mappa" href="gioco.html?id=' + encodeURIComponent(game.slug) + '&cap=mappa"><span>Mappa</span></a></li>';
+    toc.innerHTML = chapters + mapEntry;
     toc.addEventListener("click", function (event) {
       var link = event.target.closest("[data-chapter]");
       if (!link) return;
       event.preventDefault();
-      renderChapter(Number(link.dataset.chapter) - 1, true);
+      var index = link.dataset.chapter === "mappa" ? mapPageIndex : Number(link.dataset.chapter) - 1;
+      renderChapter(index, true);
     });
   }
 
@@ -249,53 +218,209 @@
       { label: "Reliquie", title: (game.artifacts || []).slice(0, 4).join(" · "), copy: "Oggetti, simboli e poteri" },
       { label: "Temi", title: (game.themes || []).slice(0, 4).join(" · "), copy: "Idee che sostengono il racconto" }
     ];
+    var sourceEntries = Array.isArray(storySourceArchive[game.slug]) ? storySourceArchive[game.slug] : [];
+    var sourceLinks = sourceEntries.map(function (entry, index) {
+      var href = typeof entry === "string" ? entry : entry && entry.url;
+      if (!href || (href.indexOf("https://") !== 0 && href.indexOf("http://") !== 0)) return "";
+      var label = typeof entry === "object" && entry.label ? entry.label : "";
+      if (!label) {
+        try { label = new URL(href).hostname.replace("www.", ""); }
+        catch (error) { label = "Fonte " + (index + 1); }
+      }
+      return '<a href="' + escapeHTML(href) + '" target="_blank" rel="noreferrer">' + escapeHTML(label) + ' ↗</a>';
+    }).filter(Boolean).join("");
+    var sourcesCard = sourceLinks
+      ? '<article class="lore-card lore-sources-card"><span>Fonti narrative</span><strong>Trama verificata</strong><small class="story-source-links">' + sourceLinks + "</small></article>"
+      : "";
     $("#loreGrid").innerHTML = groups.map(function (group) {
       return '<article class="lore-card"><span>' + escapeHTML(group.label) + "</span><strong>" + escapeHTML(group.title || "—") + "</strong><small>" + escapeHTML(group.copy) + "</small></article>";
-    }).join("");
+    }).join("") + sourcesCard;
   }
 
   function navHref(index) {
-    return "gioco.html?id=" + encodeURIComponent(game.slug) + "&cap=" + (index + 1);
+    var cap = index === mapPageIndex ? "mappa" : String(index + 1);
+    return "gioco.html?id=" + encodeURIComponent(game.slug) + "&cap=" + cap;
+  }
+
+  function renderMapPage(body) {
+    if (!gameMaps.length) {
+      body.innerHTML = '<div class="map-empty"><span aria-hidden="true">◇</span><h3>Mappa non disponibile</h3><p>La ricerca delle fonti per questo titolo è ancora in corso.</p></div>';
+      return;
+    }
+
+    mapState.index = Math.max(0, Math.min(gameMaps.length - 1, mapState.index));
+    var tabs = gameMaps.length > 1 ? '<div class="map-tabs" id="mapTabs" role="tablist" aria-label="Livelli della mappa">' + gameMaps.map(function (item, index) {
+      return '<button type="button" role="tab" data-map-index="' + index + '"><span>' + String(index + 1).padStart(2, "0") + '</span>' + escapeHTML(item.title) + '</button>';
+    }).join("") + "</div>" : "";
+
+    body.innerHTML =
+      '<div class="game-map-view">' +
+        '<div class="map-lead"><p>Esplora la geografia autentica di <strong>' + escapeHTML(game.title) + '</strong>. Usa lo zoom o apri la carta a schermo intero.</p><span id="mapStatus"></span></div>' +
+        tabs +
+        '<figure class="map-figure">' +
+          '<div class="map-stage" id="mapStage" tabindex="0" aria-label="Mappa ingrandibile e scorrevole"><img id="mapImage" alt="" decoding="async"></div>' +
+          '<figcaption><div><strong id="mapAssetTitle"></strong><p id="mapAssetNote"></p></div><a id="mapSource" href="#" target="_blank" rel="noreferrer">Apri la fonte ↗</a></figcaption>' +
+        '</figure>' +
+        '<div class="map-toolbar" aria-label="Controlli della mappa">' +
+          '<div><button type="button" id="mapZoomOut" aria-label="Riduci la mappa">−</button><button type="button" id="mapZoomReset" aria-label="Ripristina lo zoom"><span id="mapZoomValue">100%</span></button><button type="button" id="mapZoomIn" aria-label="Ingrandisci la mappa">+</button></div>' +
+          '<button type="button" id="mapFullscreen">Schermo intero <span aria-hidden="true">⛶</span></button>' +
+        '</div>' +
+        '<p class="map-help">Suggerimento: dopo aver ingrandito, scorri dentro la carta per esplorarne ogni zona.</p>' +
+      '</div>';
+
+    var image = $("#mapImage", body);
+    var stage = $("#mapStage", body);
+    var zoomOut = $("#mapZoomOut", body);
+    var zoomIn = $("#mapZoomIn", body);
+
+    function applyZoom(value) {
+      mapState.zoom = Math.max(1, Math.min(3, value));
+      image.style.width = (mapState.zoom * 100) + "%";
+      image.style.maxWidth = "none";
+      $("#mapZoomValue", body).textContent = Math.round(mapState.zoom * 100) + "%";
+      zoomOut.disabled = mapState.zoom <= 1;
+      zoomIn.disabled = mapState.zoom >= 3;
+    }
+
+    function selectMap(index) {
+      mapState.index = Math.max(0, Math.min(gameMaps.length - 1, index));
+      var item = gameMaps[mapState.index];
+      image.onload = function () {
+        image.classList.toggle("is-pixel-map", image.naturalWidth < 800);
+      };
+      image.src = item.image;
+      image.alt = item.alt || ("Mappa di " + game.title);
+      $("#mapAssetTitle", body).textContent = item.title;
+      $("#mapAssetNote", body).textContent = item.note || "";
+      $("#mapStatus", body).textContent = item.clean ? "Senza etichette editoriali" : "Mappa originale";
+      var source = $("#mapSource", body);
+      source.href = item.sourceUrl || "#";
+      source.textContent = "Fonte: " + (item.sourceLabel || "immagine originale") + " ↗";
+      source.hidden = !item.sourceUrl;
+      $$("[data-map-index]", body).forEach(function (tab, tabIndex) {
+        var active = tabIndex === mapState.index;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      applyZoom(1);
+      stage.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+
+    var mapTabs = $("#mapTabs", body);
+    if (mapTabs) {
+      mapTabs.addEventListener("click", function (event) {
+        var tab = event.target.closest("[data-map-index]");
+        if (!tab) return;
+        selectMap(Number(tab.dataset.mapIndex));
+      });
+      mapTabs.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        var direction = event.key === "ArrowRight" ? 1 : -1;
+        var index = (mapState.index + direction + gameMaps.length) % gameMaps.length;
+        selectMap(index);
+        var activeTab = $('[data-map-index="' + index + '"]', body);
+        if (activeTab) activeTab.focus();
+      });
+    }
+
+    zoomOut.addEventListener("click", function () { applyZoom(mapState.zoom - 0.25); });
+    zoomIn.addEventListener("click", function () { applyZoom(mapState.zoom + 0.25); });
+    $("#mapZoomReset", body).addEventListener("click", function () {
+      applyZoom(1);
+      stage.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    });
+    $("#mapFullscreen", body).addEventListener("click", function () {
+      if (stage.requestFullscreen) {
+        var request = stage.requestFullscreen();
+        if (request && request.catch) request.catch(function () { showToast("Schermo intero non disponibile"); });
+      } else {
+        window.open(gameMaps[mapState.index].image, "_blank", "noopener");
+      }
+    });
+
+    selectMap(mapState.index);
   }
 
   function renderChapter(nextIndex, focus) {
-    current = Math.max(0, Math.min(chapterCount - 1, nextIndex));
+    current = Math.max(0, Math.min(pageCount - 1, nextIndex));
     var body = $("#chapterBody");
     var curtain = $("#spoilerCurtain");
-    var isProtected = protectSpoilers && current >= 5 && !revealed.has(current);
-    var paragraphs = chapterParagraphs(current);
+    var isMapPage = current === mapPageIndex;
+    var isProtected = !isMapPage && protectSpoilers && current >= 5 && !revealed.has(current);
+    document.title = (isMapPage ? "Mappa" : chapterNames[current]) + " — " + game.title + " | Hyrule";
 
-    $("#chapterEyebrow").textContent = "Capitolo " + roman[current] + " · " + (game.era || "La leggenda");
-    $("#chapterTitle").textContent = chapterNames[current];
-    body.innerHTML = paragraphs.map(function (paragraph) { return "<p>" + escapeHTML(paragraph) + "</p>"; }).join("");
-    body.hidden = isProtected;
-    curtain.hidden = !isProtected;
-    $("#chapterCounter").textContent = String(current + 1).padStart(2, "0") + " / 08";
-    $("#chapterProgress").style.width = ((current + 1) / chapterCount * 100) + "%";
+    $("#gameChapter").classList.toggle("is-map-page", isMapPage);
+    body.classList.toggle("game-map-body", isMapPage);
+    $("#loreSection").hidden = isMapPage;
+    $("#spoilerToggle").hidden = isMapPage;
+    $("#markRead").hidden = isMapPage;
+
+    if (isMapPage) {
+      body.removeAttribute("data-word-count");
+      $("#chapterEyebrow").textContent = "Atlante · " + (game.era || "La leggenda");
+      $("#chapterTitle").textContent = "Mappa";
+      body.hidden = false;
+      curtain.hidden = true;
+      renderMapPage(body);
+      $("#chapterCounter").textContent = "MAPPA";
+      $("#chapterProgress").style.width = "100%";
+    } else {
+      var paragraphs = chapterParagraphs(current);
+      var wordCount = countStoryWords(paragraphs);
+      var readingMinutes = Math.max(1, Math.ceil(wordCount / 180));
+      $("#chapterEyebrow").textContent = "Capitolo " + roman[current] + " · " + (game.era || "La leggenda") + " · " + wordCount + " parole · " + readingMinutes + " min";
+      $("#chapterTitle").textContent = chapterNames[current];
+      body.dataset.wordCount = String(wordCount);
+      body.innerHTML = paragraphs.map(function (paragraph) { return "<p>" + escapeHTML(paragraph) + "</p>"; }).join("");
+      body.hidden = isProtected;
+      curtain.hidden = !isProtected;
+      $("#chapterCounter").textContent = String(current + 1).padStart(2, "0") + " / 08";
+      $("#chapterProgress").style.width = ((current + 1) / storyChapterCount * 100) + "%";
+    }
 
     $$("[data-chapter]").forEach(function (link, index) {
       link.classList.toggle("is-active", index === current);
-      link.classList.toggle("is-read", readChapters.has(index));
-      if (index === current) link.setAttribute("aria-current", "step");
+      link.classList.toggle("is-read", index < storyChapterCount && readChapters.has(index));
+      if (index === current) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
 
     var previous = $("#prevChapter");
     var next = $("#nextChapter");
     previous.href = current > 0 ? navHref(current - 1) : "#";
-    next.href = current < chapterCount - 1 ? navHref(current + 1) : "#";
+    next.href = current < pageCount - 1 ? navHref(current + 1) : "#";
     previous.classList.toggle("is-disabled", current === 0);
-    next.classList.toggle("is-disabled", current === chapterCount - 1);
-    $("#prevChapterTitle").textContent = current > 0 ? chapterNames[current - 1] : "Inizio";
-    $("#nextChapterTitle").textContent = current < chapterCount - 1 ? chapterNames[current + 1] : "Fine";
-    $("#markRead").textContent = readChapters.has(current) ? "Capitolo letto ✓" : "Segna come letto";
-    $("#markRead").classList.toggle("is-active", readChapters.has(current));
+    next.classList.toggle("is-disabled", current === pageCount - 1);
+    previous.setAttribute("aria-disabled", String(current === 0));
+    next.setAttribute("aria-disabled", String(current === pageCount - 1));
+    if (current === 0) previous.setAttribute("tabindex", "-1");
+    else previous.removeAttribute("tabindex");
+    if (current === pageCount - 1) next.setAttribute("tabindex", "-1");
+    else next.removeAttribute("tabindex");
+    $("#prevChapterTitle").textContent = current > 0 ? pageNames[current - 1] : "Inizio";
+    $("#nextChapterTitle").textContent = current < pageCount - 1 ? pageNames[current + 1] : "Fine";
+    if (!isMapPage) {
+      $("#markRead").textContent = readChapters.has(current) ? "Capitolo letto ✓" : "Segna come letto";
+      $("#markRead").classList.toggle("is-active", readChapters.has(current));
+    }
 
+    var capValue = isMapPage ? "mappa" : String(current + 1);
     var url = new URL(window.location.href);
     url.searchParams.set("id", game.slug);
-    url.searchParams.set("cap", String(current + 1));
+    url.searchParams.set("cap", capValue);
     window.history.replaceState({}, "", url.pathname + url.search + window.location.hash);
-    storage.set("hyrule-last-game", game.slug + ":" + (current + 1));
+    storage.set("hyrule-last-game", game.slug + ":" + capValue);
+    document.documentElement.dataset.currentGame = game.slug;
+    document.documentElement.dataset.currentChapter = capValue;
+    document.dispatchEvent(new CustomEvent("hyrule:pagechange", {
+      detail: {
+        gameSlug: game.slug,
+        chapter: isMapPage ? null : current + 1,
+        isMap: isMapPage
+      }
+    }));
 
     if (focus) {
       $("#chapterTitle").setAttribute("tabindex", "-1");
@@ -306,6 +431,7 @@
 
   function setupReaderActions() {
     $("#markRead").addEventListener("click", function () {
+      if (current >= storyChapterCount) return;
       if (readChapters.has(current)) readChapters.delete(current);
       else readChapters.add(current);
       updateReadProgress();
@@ -313,27 +439,29 @@
       showToast(readChapters.has(current) ? "Capitolo segnato come letto" : "Segno di lettura rimosso");
     });
     $("#spoilerToggle").addEventListener("click", function () {
+      if (current >= storyChapterCount) return;
       protectSpoilers = !protectSpoilers;
       storage.set("hyrule-spoilers", protectSpoilers ? "on" : "off");
       updateSpoilerControls();
       renderChapter(current, false);
     });
     $("#revealSpoiler").addEventListener("click", function () {
+      if (current >= storyChapterCount) return;
       revealed.add(current);
       renderChapter(current, false);
       $("#chapterTitle").focus();
     });
     [$("#prevChapter"), $("#nextChapter")].forEach(function (link, linkIndex) {
       link.addEventListener("click", function (event) {
-        if (link.classList.contains("is-disabled")) return;
         event.preventDefault();
+        if (link.classList.contains("is-disabled")) return;
         renderChapter(current + (linkIndex === 0 ? -1 : 1), true);
       });
     });
     document.addEventListener("keydown", function (event) {
-      if (event.target.matches("input, textarea, select, button")) return;
+      if (event.target.closest("input, textarea, select, button, a, [role='tab'], .map-stage")) return;
       if (event.key === "ArrowLeft" && current > 0) renderChapter(current - 1, true);
-      if (event.key === "ArrowRight" && current < chapterCount - 1) renderChapter(current + 1, true);
+      if (event.key === "ArrowRight" && current < pageCount - 1) renderChapter(current + 1, true);
     });
   }
 

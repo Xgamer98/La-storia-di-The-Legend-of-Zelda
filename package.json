@@ -1,15 +1,13 @@
 {
   "name": "la-storia-di-the-legend-of-zelda",
-  "version": "1.0.0",
-  "description": "",
+  "version": "4.0.0",
+  "description": "Atlante narrativo dedicato alla storia di The Legend of Zelda",
   "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "electron .",
-    "build": "electron-builder --win"
+    "build": "electron-builder --win portable"
   },
-  "keywords": [],
-  "author": "",
+  "author": "Andrea Di Silvestro",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
@@ -19,8 +17,18 @@
   "build": {
     "appId": "it.andrea.zeldastoria",
     "productName": "La storia di The Legend of Zelda",
+    "asar": true,
+    "files": [
+      "*.html",
+      "*.js",
+      "*.css",
+      "assets/**/*"
+    ],
+    "asarUnpack": [
+      "assets/audio/**/*"
+    ],
     "win": {
-      "target": "nsis"
+      "target": "portable"
     }
   }
 }
